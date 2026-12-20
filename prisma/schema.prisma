@@ -41,6 +41,7 @@ model Site {
   staffSites StaffSite[]
 
   @@unique([companyId, code])
+  @@unique([id, companyId])
 }
 
 model Location {
@@ -69,40 +70,41 @@ model Staff {
 
   company    Company     @relation(fields: [companyId], references: [id])
   staffSites StaffSite[]
+  @@unique([id, companyId])
 }
 
 model StaffSite {
-  id      String @id @default(uuid())
-  staffId String
-  siteId  String
+  id        String @id @default(uuid())
+  staffId   String
+  siteId    String
+  companyId String
 
-  staff Staff @relation(fields: [staffId], references: [id])
-  site  Site  @relation(fields: [siteId], references: [id])
+  staff Staff @relation(fields: [staffId, companyId], references: [id, companyId])
+  site  Site  @relation(fields: [siteId, companyId], references: [id, companyId])
 
   @@unique([staffId, siteId])
+  
 }
-
 model Item {
-  id           String   @id @default(uuid())
-  code         String
-  name         String
-  genericName  String?
-  manufacturer String?
-  form         String?
-  strength     String?
-  hsnCode      String?
-  isActive     Boolean  @default(true)
+  id            String   @id @default(uuid())
+  code          String
+  name          String
+  genericName   String?
+  manufacturer  String?
+  form          String?
+  strength      String?
+  hsnCode       String?
+  isActive      Boolean  @default(true)
   isDiscontinued Boolean @default(false)
-  companyId    String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  companyId     String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   company  Company       @relation(fields: [companyId], references: [id])
   variants ItemVariant[]
 
   @@unique([companyId, code])
 }
-
 model ItemVariant {
   id        String   @id @default(uuid())
   pack      String
