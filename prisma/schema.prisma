@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum StaffRole {
+  ADMINISTRATOR
+  WAREHOUSE_MANAGER
+  PHARMACIST
+  STORE_MANAGER
+  STORE_STAFF
+  VIEWER
+}
+
+model Company {
+  id        String   @id @default(uuid())
+  name      String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sites  Site[]
+  staff  Staff[]
+  items  Item[]
+}
+
+model Site {
+  id        String   @id @default(uuid())
+  name      String
+  code      String
+  isActive  Boolean  @default(true)
+  companyId String
+  createdAt DateTime @default(now())
+
+  company   Company    @relation(fields: [companyId], references: [id])
+  locations Location[]
+  staffSites StaffSite[]
+
+  @@unique([companyId, code])
+  @@unique([id, companyId])
+}
+
+model Location {
+  id        String   @id @default(uuid())
+  name      String
+  code      String
+  isActive  Boolean  @default(true)
+  siteId    String
+  createdAt DateTime @default(now())
+
+  site Site @relation(fields: [siteId], references: [id])
+
+  @@unique([siteId, code])
+}
+
+model Staff {
+  id        String    @id @default(uuid())
+  name      String
+  email     String    @unique
+  password  String
+  role      StaffRole
+  isActive  Boolean   @default(true)
+  companyId String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  company    Company     @relation(fields: [companyId], references: [id])
+  staffSites StaffSite[]
+  @@unique([id, companyId])
+}
+
+model StaffSite {
+  id        String @id @default(uuid())
+  staffId   String
+  siteId    String
+  companyId String
+
+  staff Staff @relation(fields: [staffId, companyId], references: [id, companyId])
+  site  Site  @relation(fields: [siteId, companyId], references: [id, companyId])
+
+  @@unique([staffId, siteId])
+  
+}
+model Item {
+  id            String   @id @default(uuid())
+  code          String
+  name          String
+  genericName   String?
+  manufacturer  String?
+  form          String?
+  strength      String?
+  hsnCode       String?
+  isActive      Boolean  @default(true)
+  isDiscontinued Boolean @default(false)
+  companyId     String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  company  Company       @relation(fields: [companyId], references: [id])
+  variants ItemVariant[]
+
+  @@unique([companyId, code])
+}
+model ItemVariant {
+  id        String   @id @default(uuid())
+  pack      String
+  barcode   String?
+  itemId    String
+  createdAt DateTime @default(now())
+
+  item Item @relation(fields: [itemId], references: [id])
+}

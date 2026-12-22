@@ -1,0 +1,36 @@
+{
+  "name": "stock-room-phase-1-inventory-room",
+  "version": "1.0.0",
+  "description": "Phase 1 – Inventory Core",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhicyber-bot/Stock-Room-phase-1-inventory-room.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/abhicyber-bot/Stock-Room-phase-1-inventory-room/issues"
+  },
+  "homepage": "https://github.com/abhicyber-bot/Stock-Room-phase-1-inventory-room#readme",
+  "devDependencies": {
+    "prisma": "^7.10.1"
+  },
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "pg": "^8.23.1"
+  }
+}

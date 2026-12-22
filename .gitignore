@@ -27,3 +27,6 @@ Thumbs.db
 *.db
 *.sqlite
 *.sqlite3
+
+# Prisma generated client
+/generated/prisma
