@@ -36,9 +36,11 @@ model Site {
   companyId String
   createdAt DateTime @default(now())
 
-  company   Company    @relation(fields: [companyId], references: [id])
-  locations Location[]
+  company    Company    @relation(fields: [companyId], references: [id])
+  locations  Location[]
   staffSites StaffSite[]
+
+  stockCounts StockCount[]  // ADD THIS LINE
 
   @@unique([companyId, code])
   @@unique([id, companyId])
@@ -103,6 +105,8 @@ model Item {
   company  Company       @relation(fields: [companyId], references: [id])
   variants ItemVariant[]
 
+  stockCounts StockCount[]  // ADD THIS LINE
+
   @@unique([companyId, code])
 }
 model ItemVariant {
@@ -113,4 +117,35 @@ model ItemVariant {
   createdAt DateTime @default(now())
 
   item Item @relation(fields: [itemId], references: [id])
+}
+enum CountStatus {
+  NO_DIFFERENCE
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model StockCount {
+  id              String      @id @default(uuid())
+  itemId          String
+  siteId          String
+
+  countedQuantity Int
+  systemQuantity  Int
+  difference      Int
+
+  status          CountStatus @default(PENDING)
+
+  countedById     String
+  approvedById    String?
+
+  countedAt       DateTime    @default(now())
+  approvedAt      DateTime?
+  approvalNote    String?
+
+  item Item @relation(fields: [itemId], references: [id])
+  site Site @relation(fields: [siteId], references: [id])
+
+  @@index([itemId, siteId])
+  @@index([status, countedAt])
 }
